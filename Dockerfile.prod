@@ -1,0 +1,15 @@
+# Базовый образ
+FROM eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring:spring
+
+COPY target/authorization-service-0.0.1-SNAPSHOT.jar app.jar
+
+# Порт для prod
+EXPOSE 8081
+
+# Запуск: порт 8081 + профиль prod
+ENTRYPOINT ["java", "-jar", "-Dserver.port=8081", "-Dnetology.profile.dev=false", "app.jar"]
